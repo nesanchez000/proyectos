@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucía & Pablo</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: romántica, cálida, de revista de bodas; mucho aire.
+   IDEA: una invitación en sobre lacrado que se abre y te lleva a la hacienda al atardecer.
+   PICTURE: escena a pantalla completa: hacienda blanca con arcos, olivos y guirnalda de luces.
+   COLOUR and TYPE: verde oliva profundo, rosa empolvado, oro de atardecer sobre blanco roto; Cormorant Garamond + Jost.
+   LAYOUT: portada a pantalla completa, luego una columna centrada con bandas a todo ancho. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#141710);--ink:light-dark(#22261c,#ecebe4);--soft:light-dark(#5d6352,#b4b8a8);--ol:#3f4a2e;--olt:light-dark(#eef0e6,#1d2218);--rose:light-dark(#b0585f,#e8a0a4);--gold:#d9a35b;--line:light-dark(#dcdccf,#353b2c);--card:light-dark(#fff,#1b1f16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5.5vw,48px);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--soft);margin:0 auto 36px;max-width:52ch}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#env{display:none}
+.js #env{display:grid;position:fixed;inset:0;z-index:50;place-items:center;background:radial-gradient(circle at 50% 40%,#4b5736,#2a321d);transition:opacity .8s ease,visibility .8s}
+#env.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(340px,82vw);aspect-ratio:3/2;cursor:pointer;border:0;background:none;padding:0;perspective:900px}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:8px}
+.env .back,.env .front{position:absolute;inset:0;border-radius:6px}
+.env .back{background:#d9c0ad;z-index:1}
+.env .card{position:absolute;left:7%;right:7%;top:6%;height:88%;background:#fffdf8;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10%;gap:4px;z-index:2;transition:transform .9s cubic-bezier(.3,.7,.2,1);box-shadow:0 -2px 6px rgba(0,0,0,.08)}
+.env .card small{font:500 11px Jost,sans-serif;letter-spacing:.08em;color:#7a7f6c}
+.env .card strong{font:italic 600 clamp(22px,7vw,30px)/1.1 "Cormorant Garamond",serif;color:#b0585f}
+.env .front{z-index:3;background:linear-gradient(150deg,#f1e2d6,#e4cdbd);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#ead8ca;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s ease,background-color .6s;z-index:4}
+.env .seal{position:absolute;left:50%;top:52%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c9737a,#8f3940);display:grid;place-items:center;color:#f7dfe0;font:italic 600 20px "Cormorant Garamond",serif;z-index:5;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:opacity .25s}
+.env.open .seal{opacity:0}
+.env.open .flap{transform:rotateX(180deg);background-color:#d9c0ad}
+.env.down .flap{z-index:0}
+.env.rise .card{transform:translateY(-58%)}
+.envtxt{color:#eef0e6;text-align:center;margin-top:34px}
+.envtxt b{display:block;font:italic 500 26px "Cormorant Garamond",serif}
+.envtxt span{font-size:14px;opacity:.8}
+</style>
+<div id="env" role="dialog" aria-label="Invitación">
+  <div>
+    <button class="env" id="envBtn" aria-label="Abrir la invitación">
+      <div class="back"></div>
+      <div class="card"><small>NOS CASAMOS</small><strong>Lucía &amp; Pablo</strong><small>11 · 09 · 2027</small></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">L&amp;P</div>
+    </button>
+    <div class="envtxt"><b>Tienes una invitación</b><span>Toca el sobre para abrirla</span></div>
+  </div>
+</div>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#e9a48e}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,33,20,.88) 0%,rgba(28,33,20,.35) 38%,transparent 60%)}
+.htxt{position:relative;z-index:2;text-align:center;padding:0 16px clamp(36px,7vh,72px)}
+.pre{font-size:15px;letter-spacing:.04em;opacity:.9}
+.names{font-size:clamp(58px,12vw,112px);font-weight:500;margin:6px 0 4px}
+.names i{color:#f4c1c4}
+.date{font-size:clamp(16px,2.4vw,19px);margin:0 0 26px;opacity:.95}
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,24px);flex-wrap:wrap;margin-bottom:28px}
+.count div{min-width:70px;padding:10px 6px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.count b{display:block;font:600 clamp(30px,5vw,40px)/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;opacity:.85}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:500 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--rose);color:#fff}
+:root .btn.p{background:#b0585f}
+.btn.g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.demo{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;background:rgba(28,33,20,.55);padding:5px 14px;border-radius:999px;white-space:nowrap}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.bulb{animation:tw 2.6s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.9s}.bulb:nth-child(3n+1){animation-delay:1.7s}
+@keyframes sun{from{transform:translateY(14px)}to{transform:none}}
+.sunG{animation:sun 3s ease-out both}
+</style>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86a8"/><stop offset=".35" stop-color="#e7a99b"/><stop offset=".62" stop-color="#f6c58f"/><stop offset="1" stop-color="#f3d7a6"/></linearGradient>
+      <radialGradient id="sunR"><stop offset="0" stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffd98f" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6ea"/><stop offset="1" stop-color="#ecd6bf"/></linearGradient>
+      <g id="tree"><rect x="-6" y="-10" width="12" height="70" rx="5" fill="#5b4632"/><path d="M-4 0 C-30 -20 -20 -40 -8 -30" stroke="#5b4632" stroke-width="6" fill="none"/><ellipse cx="-40" cy="-40" rx="52" ry="34" fill="#55623e"/><ellipse cx="22" cy="-58" rx="58" ry="38" fill="#66744a"/><ellipse cx="-8" cy="-84" rx="46" ry="30" fill="#78865a"/><ellipse cx="40" cy="-30" rx="40" ry="26" fill="#4d5a36"/><ellipse cx="-14" cy="-96" rx="24" ry="12" fill="#97a474" opacity=".7"/></g>
+    </defs>
+    <rect width="1200" height="800" fill="url(#sky)"/>
+    <g class="sunG"><circle cx="600" cy="430" r="230" fill="url(#sunR)"/><circle cx="600" cy="430" r="62" fill="#fff1cf"/></g>
+    <path d="M0 470 C200 420 340 450 520 430 C700 410 900 440 1200 410 V800 H0Z" fill="#b9a06f" opacity=".55"/>
+    <path d="M0 500 C220 470 380 490 600 475 C820 460 1000 490 1200 470 V800 H0Z" fill="#8e8a58"/>
+    <!-- hacienda -->
+    <g transform="translate(330 345)">
+      <rect x="0" y="80" width="540" height="150" fill="url(#wall)"/>
+      <path d="M-14 82 L270 40 L554 82Z" fill="#b8644a"/>
+      <rect x="225" y="-30" width="90" height="120" fill="url(#wall)"/>
+      <path d="M215 -28 L270 -70 L325 -28Z" fill="#a9553d"/>
+      <path d="M252 30 a18 18 0 0 1 36 0 v34 h-36Z" fill="#6b5240"/>
+      <circle cx="270" cy="0" r="9" fill="#d9a35b"/>
+      <g fill="#7a5a44">
+        <path d="M30 230 v-70 a28 28 0 0 1 56 0 v70Z"/><path d="M110 230 v-70 a28 28 0 0 1 56 0 v70Z"/><path d="M190 230 v-70 a28 28 0 0 1 56 0 v70Z"/>
+        <path d="M294 230 v-70 a28 28 0 0 1 56 0 v70Z"/><path d="M374 230 v-70 a28 28 0 0 1 56 0 v70Z"/><path d="M454 230 v-70 a28 28 0 0 1 56 0 v70Z"/>
+      </g>
+      <g fill="#ffd89a" opacity=".55"><rect x="40" y="168" width="36" height="62"/><rect x="200" y="168" width="36" height="62"/><rect x="384" y="168" width="36" height="62"/></g>
+      <rect x="0" y="80" width="540" height="10" fill="#e3cdb2"/>
+    </g>
+    <!-- guirnalda -->
+    <path d="M60 300 Q330 420 600 330 Q870 420 1140 300" fill="none" stroke="#3b3a2a" stroke-width="1.5" opacity=".6"/>
+    <g fill="#ffe7a8">
+      <circle class="bulb" cx="120" cy="330" r="5"/><circle class="bulb" cx="190" cy="356" r="5"/><circle class="bulb" cx="260" cy="374" r="5"/><circle class="bulb" cx="330" cy="380" r="5"/><circle class="bulb" cx="400" cy="374" r="5"/><circle class="bulb" cx="470" cy="360" r="5"/><circle class="bulb" cx="540" cy="342" r="5"/>
+      <circle class="bulb" cx="660" cy="342" r="5"/><circle class="bulb" cx="730" cy="360" r="5"/><circle class="bulb" cx="800" cy="374" r="5"/><circle class="bulb" cx="870" cy="380" r="5"/><circle class="bulb" cx="940" cy="374" r="5"/><circle class="bulb" cx="1010" cy="356" r="5"/><circle class="bulb" cx="1080" cy="330" r="5"/>
+    </g>
+    <use href="#tree" transform="translate(150 560) scale(1.5)"/>
+    <use href="#tree" transform="translate(1050 570) scale(1.6) scale(-1 1)"/>
+    <use href="#tree" transform="translate(300 590) scale(.9)"/>
+    <use href="#tree" transform="translate(920 600) scale(.95)"/>
+    <path d="M0 610 C300 580 500 600 700 590 C900 580 1050 600 1200 590 V800 H0Z" fill="#4a5634"/>
+  </svg>
+  <div class="demo">Web de ejemplo · datos inventados</div>
+  <div class="htxt">
+    <div class="pre">Nos casamos</div>
+    <h1 class="names">Lucía <i>&amp;</i> Pablo</h1>
+    <p class="date">Sábado, 11 de septiembre de 2027 · Hacienda Los Almendros, Sevilla</p>
+    <div class="count" id="count" aria-live="off"></div>
+    <div class="btns">
+      <a class="btn p" href="#rsvp">Confirmar asistencia</a>
+      <a class="btn g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Luc%C3%ADa%20y%20Pablo&dates=20270911T103000Z/20270912T003000Z&location=Hacienda%20Los%20Almendros%2C%20Dos%20Hermanas%2C%20Sevilla">Añadir al calendario</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.story{background:var(--olt)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:6%;right:6%;top:23px;border-top:2px dashed var(--line)}
+.tl div{position:relative;text-align:center}
+.tl .dot{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:var(--card);border:2px solid var(--rose);display:grid;place-items:center;font:600 15px Jost,sans-serif;color:var(--rose)}
+.tl h3{font-size:22px;margin-bottom:6px}
+.tl p{margin:0;font-size:15px;color:var(--soft)}
+@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr);gap:26px}.tl::before{left:23px;right:auto;top:10px;bottom:10px;border-top:0;border-left:2px dashed var(--line)}.tl div{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;text-align:left}.tl .dot{margin:0;grid-row:span 2}}
+</style>
+<section class="band story">
+  <div class="wrap rv" style="max-width:1000px">
+    <h2>Nuestra historia</h2>
+    <p class="sub">Nueve años, un piso pequeño y un perro que manda más que nosotros.</p>
+    <div class="tl">
+      <div><div class="dot">2018</div><h3>Nos conocimos</h3><p>En la Feria de Abril, discutiendo por el último rebujito.</p></div>
+      <div><div class="dot">2020</div><h3>Primer piso</h3><p>Triana, 45 m² y una terraza donde cabían dos sillas.</p></div>
+      <div><div class="dot">2022</div><h3>Llegó Coco</h3><p>Nuestro perro. Viene a la boda, con pajarita.</p></div>
+      <div><div class="dot">2026</div><h3>La pedida</h3><p>En Cádiz, al atardecer. Ella dijo que sí antes de acabar la frase.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan{list-style:none;padding:0;margin:0}
+.plan li{display:grid;grid-template-columns:92px 44px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border:0}
+.plan time{font:600 32px/1 "Cormorant Garamond",serif;color:var(--rose);white-space:nowrap}
+.plan svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.plan b{display:block;font-weight:500;font-size:17px}
+.plan span{color:var(--soft)}
+@media(max-width:600px){.plan li{grid-template-columns:70px minmax(0,1fr);gap:14px}.plan svg{display:none}.plan time{font-size:26px}}
+</style>
+<section class="band">
+  <div class="wrap rv">
+    <h2>Programa del día</h2>
+    <p class="sub">Todo pasa en el mismo sitio: llegas y no te mueves hasta que acabe la fiesta.</p>
+    <ol class="plan">
+      <li><time>12:30</time><svg viewBox="0 0 44 44"><circle cx="17" cy="26" r="9"/><circle cx="27" cy="26" r="9"/><path d="M19 12l3-5 3 5"/></svg><div><b>Ceremonia</b><span>En el jardín, junto al olivo centenario.</span></div></li>
+      <li><time>13:30</time><svg viewBox="0 0 44 44"><path d="M12 8h20l-10 14z"/><path d="M22 22v12M15 36h14"/></svg><div><b>Cóctel de bienvenida</b><span>Patio principal, con sombra y bebida fría.</span></div></li>
+      <li><time>15:30</time><svg viewBox="0 0 44 44"><circle cx="22" cy="24" r="10"/><path d="M8 10v26M6 10v6a2 2 0 0 0 4 0v-6M36 10c-3 3-3 10 0 12v14"/></svg><div><b>Banquete</b><span>Salón de los Arcos. Busca tu mesa más abajo.</span></div></li>
+      <li><time>19:00</time><svg viewBox="0 0 44 44"><path d="M18 32V10l16-4v22"/><circle cx="14" cy="32" r="4"/><circle cx="30" cy="28" r="4"/></svg><div><b>Fiesta y baile</b><span>DJ y barra libre hasta las 2:00.</span></div></li>
+      <li><time>02:30</time><svg viewBox="0 0 44 44"><rect x="8" y="10" width="28" height="20" rx="4"/><path d="M8 22h28"/><circle cx="14" cy="33" r="3"/><circle cx="30" cy="33" r="3"/></svg><div><b>Autobús de vuelta</b><span>Salida hacia Sevilla centro (Plaza de Armas).</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.place{background:var(--ol);color:#eef0e6}
+.place h2{color:#fff}.place .sub{color:#c9cfb6}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+.pc h3{font-size:26px;margin-bottom:8px;color:#fff}
+.pc p{margin:0 0 10px;color:#d6dac8}
+.pc a{color:#f4c1c4;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band place">
+  <div class="wrap rv">
+    <h2>Cómo llegar</h2>
+    <p class="sub">A 15 minutos de Sevilla. Si vienes en coche, hay aparcamiento dentro de la finca.</p>
+    <div class="pgrid">
+      <div class="pc"><h3>Hacienda Los Almendros</h3><p>Carretera de Utrera, km 4<br>Dos Hermanas, Sevilla</p><a href="https://www.google.com/maps/search/Dos+Hermanas+Sevilla">Abrir en Google Maps →</a></div>
+      <div class="pc"><h3>Autobús para invitados</h3><p>Ida: 11:45 desde Plaza de Armas.<br>Vuelta: 2:30 desde la hacienda.</p><p>Resérvalo al confirmar tu asistencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dress{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw div{text-align:center;font-size:13px;color:var(--soft)}
+.sw i{display:block;width:58px;height:58px;border-radius:50%;margin:0 auto 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.dress h3{font-size:28px;margin-bottom:8px}
+.dress p{margin:0 0 14px;color:var(--soft)}
+@media(max-width:700px){.dress{grid-template-columns:minmax(0,1fr);gap:24px;text-align:center}.sw{justify-content:center}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap rv dress" style="max-width:900px">
+    <div><h3>Código de vestimenta</h3><p>Formal de verano. La ceremonia es sobre césped: mejor tacón ancho. Y por favor, el blanco para la novia.</p></div>
+    <div><p style="margin-bottom:12px">Colores que nos encantaría ver:</p>
+      <div class="sw"><div><i style="background:#9aa77a"></i>Oliva</div><div><i style="background:#e2a9a6"></i>Rosa</div><div><i style="background:#e9c98f"></i>Dorado</div><div><i style="background:#c7d3e0"></i>Azul cielo</div><div><i style="background:#b98a6e"></i>Terracota</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.find{background:var(--olt)}
+.fbox{max-width:480px;margin:0 auto}
+input,select,textarea{width:100%;font:16px Jost,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:50px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+.res{margin-top:18px;min-height:90px}
+.tcard{background:var(--card);border-radius:16px;padding:20px;text-align:center;border:1px solid var(--line)}
+.tcard b{display:block;font:600 34px/1.1 "Cormorant Garamond",serif;color:var(--rose)}
+.tcard span{color:var(--soft);font-size:15px}
+.none{text-align:center;color:var(--soft)}
+</style>
+<section class="band find">
+  <div class="wrap rv">
+    <h2>Encuentra tu mesa</h2>
+    <p class="sub">Escribe tu nombre. Prueba con "Marta", "Javier" o "Abuela".</p>
+    <div class="fbox">
+      <label for="q" style="position:absolute;left:-9999px">Tu nombre</label>
+      <input id="q" placeholder="Tu nombre…" autocomplete="off">
+      <div class="res" id="res"><p class="none">Las mesas llevan nombres de los rincones de Sevilla que más nos gustan.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+form{display:grid;gap:20px}
+label,legend{font-weight:500;display:block;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:0}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts label{flex:1 1 150px;margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:400;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:50px;background:var(--card)}
+.opts input{width:auto;min-height:0;accent-color:#b0585f}
+.opts label:has(input:checked){border-color:var(--rose);background:color-mix(in srgb,var(--rose) 10%,var(--card))}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+textarea{min-height:96px;resize:vertical}
+.send{background:#b0585f;color:#fff;border:0;border-radius:999px;font:500 17px Jost,sans-serif;cursor:pointer;min-height:54px}
+.send:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.err{color:var(--rose);font-size:14px;margin-top:6px}
+#more[hidden]{display:none}
+.ok{text-align:center;padding:32px 24px;border:1px solid var(--rose);border-radius:20px;background:var(--card)}
+.ok h3{font-size:36px;margin-bottom:10px;color:var(--rose)}
+.ok p{margin:4px 0}
+.ok button{margin-top:16px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 20px;font:15px Jost,sans-serif;cursor:pointer;min-height:44px}
+</style>
+<section class="band" id="rsvp">
+  <div class="wrap rv">
+    <h2>¿Nos acompañas?</h2>
+    <p class="sub">Confírmanos antes del 15 de julio, que hay que contar sillas.</p>
+    <div id="rsvpBox">
+      <form id="f" novalidate>
+        <div>
+          <label for="name">Nombre y apellidos</label>
+          <input id="name" autocomplete="name" required>
+          <div class="err" id="nameErr" hidden>Escribe tu nombre para poder apuntarte.</div>
+        </div>
+        <fieldset><legend>¿Vendrás?</legend>
+          <div class="opts"><label><input type="radio" name="go" value="si" checked> Sí, allí estaré</label><label><input type="radio" name="go" value="no"> No podré ir</label></div>
+        </fieldset>
+        <div id="more"><div style="display:grid;gap:20px">
+          <div class="row">
+            <div><label for="plus">Acompañantes</label><select id="plus"><option value="0">Solo yo</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select></div>
+            <div><label for="menu">Menú</label><select id="menu"><option>Carne</option><option>Pescado</option><option>Vegetariano</option><option>Infantil</option></select></div>
+          </div>
+          <div><label for="allergy">Alergias o intolerancias</label><input id="allergy" placeholder="Por ejemplo: sin gluten, frutos secos…"></div>
+          <fieldset><legend>¿Necesitas autobús?</legend>
+            <div class="opts"><label><input type="radio" name="bus" value="Sí"> Sí, ida y vuelta</label><label><input type="radio" name="bus" value="No" checked> No, voy por mi cuenta</label></div>
+          </fieldset>
+          <div><label for="song">¿Qué canción no puede faltar?</label><input id="song" placeholder="La pondremos en la fiesta"></div>
+        </div></div>
+        <div><label for="msg">Un mensaje para los novios (opcional)</label><textarea id="msg"></textarea></div>
+        <button class="send" type="submit">Enviar respuesta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+.photos{background:var(--olt)}
+.up{display:flex;flex-direction:column;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:20px;padding:30px 20px;text-align:center;cursor:pointer;background:var(--card)}
+.up:focus-within{outline:2px solid var(--rose)}
+.up b{font:600 24px "Cormorant Garamond",serif}
+.up span{color:var(--soft);font-size:15px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:18px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+</style>
+<section class="band photos">
+  <div class="wrap rv">
+    <h2>Comparte tus fotos</h2>
+    <p class="sub">Durante la boda, sube aquí las fotos que hagas. Así las tenemos todas en un mismo sitio.</p>
+    <label class="up"><b>+ Subir fotos</b><span>Desde la galería del móvil</span><input type="file" id="ph" accept="image/*" multiple></label>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--ol);color:#d6dac8;text-align:center;padding:56px 16px 40px}
+footer b{display:block;font:italic 500 clamp(40px,7vw,60px)/1 "Cormorant Garamond",serif;color:#fff;margin-bottom:12px}
+footer p{margin:4px 0}
+footer small{display:block;margin-top:28px;font-size:13px;opacity:.75}
+</style>
+<footer>
+  <b>¡Te esperamos!</b>
+  <p>Lucía &amp; Pablo · 11.09.2027</p>
+  <p>¿Dudas? Escríbenos por WhatsApp o pregúntale a nuestra wedding planner.</p>
+  <small>Web de ejemplo · Diseñada por Elies Dev Lab</small>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const env = $('env'), envBtn = $('envBtn');
+  document.body.style.overflow = 'hidden';
+  envBtn.focus();
+  let opened = false;
+  envBtn.addEventListener('click', () => {
+    if (opened) return;
+    opened = true;
+    envBtn.classList.add('open');
+    setTimeout(() => envBtn.classList.add('down'), 350);
+    setTimeout(() => envBtn.classList.add('rise'), 650);
+    setTimeout(() => { env.classList.add('gone'); document.body.style.overflow = ''; }, 2300);
+  });
+
+  const count = $('count');
+  const target = new Date(2027, 8, 11, 12, 30);
+  const tick = () => {
+    let s = Math.max(0, Math.floor((target - new Date()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    count.innerHTML = [[d,'días'],[h,'horas'],[m,'min'],[s,'seg']].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+  };
+  tick(); setInterval(tick, 1000);
+
+  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+  const guests = [
+    ['Marta Ruiz','Triana','Mesa 4 · con los amigos de la uni'],
+    ['Javier López','La Giralda','Mesa 2 · familia del novio'],
+    ['Abuela Carmen','Los Novios','Mesa presidencial, a nuestro lado'],
+    ['Sergio Díaz','Alameda','Mesa 7 · equipo de pádel'],
+    ['Laura Gómez','Triana','Mesa 4 · con los amigos de la uni'],
+    ['Javier Martín','Plaza de España','Mesa 5 · compañeros de trabajo'],
+    ['Ana Torres','La Giralda','Mesa 2 · familia del novio']
+  ];
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  $('q').addEventListener('input', e => {
+    const v = norm(e.target.value.trim());
+    const res = $('res');
+    if (v.length < 2) { res.innerHTML = '<p class="none">Las mesas llevan nombres de los rincones de Sevilla que más nos gustan.</p>'; return; }
+    const hits = guests.filter(g => norm(g[0]).includes(v));
+    res.innerHTML = hits.length
+      ? hits.map(g => `<div class="tcard" style="margin-bottom:10px"><span>${esc(g[0])}</span><b>Mesa ${esc(g[1])}</b><span>${esc(g[2])}</span></div>`).join('')
+      : '<p class="none">No te encontramos. Pregunta en la entrada y te acompañamos.</p>';
+  });
+
+  const f = $('f'), more = $('more'), box = $('rsvpBox');
+  f.addEventListener('change', e => { if (e.target.name === 'go') more.hidden = e.target.value === 'no'; });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('name').value.trim();
+    $('nameErr').hidden = !!name;
+    if (!name) { $('name').focus(); return; }
+    const first = esc(name.split(' ')[0]);
+    let html;
+    if (f.go.value === 'si') {
+      const plus = +$('plus').value, allergy = $('allergy').value.trim(), song = $('song').value.trim();
+      html = `<h3>¡Gracias, ${first}!</h3>
+        <p>Te esperamos el 11 de septiembre${plus ? ` con ${plus} acompañante${plus > 1 ? 's' : ''}` : ''}.</p>
+        <p>Menú: ${esc($('menu').value)} · Autobús: ${esc(f.bus.value)}</p>
+        ${allergy ? `<p>Alergias anotadas: ${esc(allergy)}</p>` : ''}
+        ${song ? `<p>Apuntada tu canción: «${esc(song)}» 🎶</p>` : ''}`;
+    } else {
+      html = `<h3>Te echaremos de menos, ${first}</h3><p>Gracias por avisarnos.</p>`;
+    }
+    box.innerHTML = `<div class="ok" role="status">${html}<p style="font-size:13px;color:var(--soft);margin-top:14px">En la versión real, los novios y la wedding planner ven todas las respuestas en un panel.</p><button type="button" id="again">Cambiar mi respuesta</button></div>`;
+    $('again').addEventListener('click', () => { box.innerHTML = ''; box.appendChild(f); more.hidden = f.go.value === 'no'; });
+  });
+
+  $('ph').addEventListener('change', e => {
+    const gal = $('gal');
+    [...e.target.files].slice(0, 24).forEach(file => {
+      const img = document.createElement('img');
+      img.alt = 'Foto compartida';
+      img.src = URL.createObjectURL(file);
+      gal.prepend(img);
+    });
+  });
+}
+</script>
+</body>
+</html>

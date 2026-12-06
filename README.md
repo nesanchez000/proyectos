@@ -1,0 +1,3 @@
+# Propuestas · Elies Dev Lab
+
+Cada propuesta va en su carpeta: /bodas/nombre/, /comuniones/nombre/...
